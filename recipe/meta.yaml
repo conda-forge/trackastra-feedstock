@@ -1,5 +1,5 @@
 {% set name = "trackastra" %}
-{% set version = "0.5.5" %}
+{% set version = "0.5.7" %}
 
 package:
   name: {{ name|lower }}
@@ -7,14 +7,14 @@ package:
 
 source:
   url: https://github.com/weigertlab/trackastra/archive/refs/tags/{{ version }}.tar.gz
-  sha256: 3d4043fa15baa7a490a06c25335dada79b11b293ef1d39cdcd04383bb3f5f121
+  sha256: cbd8224c8cf03ad106e85b54f8775f0bb0746aa71950f517d2b5e7acacde278f
 
 build:
   script:
     - export SETUPTOOLS_SCM_PRETEND_VERSION_FOR_TRACKASTRA={{ version }}  # [unix]
     - set "SETUPTOOLS_SCM_PRETEND_VERSION_FOR_TRACKASTRA={{ version }}"  # [win]
     - {{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
-  number: 1
+  number: 0
   entry_points:
     - trackastra = trackastra.cli:cli
 
@@ -42,6 +42,7 @@ requirements:
     - imagecodecs >=2023.7.10
     - chardet
     - dask
+    - fastremap  # [not aarch64]
     - numba
     - geff >=1
     - tqdm
